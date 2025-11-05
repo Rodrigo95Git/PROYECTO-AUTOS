@@ -74,21 +74,9 @@ public class MotoController {
     }
 
     @GetMapping("/byuser/{userId}")
-    public ResponseEntity<GetAllMotosResponse> getByUserId(@PathVariable("userId") UUID userId) {
+    public ResponseEntity<List<MotoEntity>> getByUserId(@PathVariable("userId") UUID userId) {
         List<MotoEntity> motos = motoService.findByUserId(userId);
-        if (motos.isEmpty())
-            return ResponseEntity.noContent().build();
-        return new ResponseEntity<>(
-                GetAllMotosResponse.builder()
-                        .message("Motos del usuario encontradas correctamente")
-                        .motos(motos.stream().map(moto -> GetMotoResponse.builder()
-                                .id(moto.getId())
-                                .brand(moto.getBrand())
-                                .model(moto.getModel())
-                                .build()).toList())
-                        .build()
-                , HttpStatus.OK
-        );
+        return ResponseEntity.ok(motos);
     }
 
     @DeleteMapping("/{id}")

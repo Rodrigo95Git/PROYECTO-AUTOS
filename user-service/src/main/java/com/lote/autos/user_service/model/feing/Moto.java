@@ -1,15 +1,17 @@
 package com.lote.autos.user_service.model.feing;
 
+import java.util.UUID;
+
 public class Moto {
 
     private String brand;
     private String model;
-    private int userId;
+    private UUID userId;
 
     public Moto() {
     }
 
-    public Moto(String brand, String model, int userId) {
+    public Moto(String brand, String model, UUID userId) {
         this.brand = brand;
         this.model = model;
         this.userId = userId;
@@ -31,11 +33,11 @@ public class Moto {
         this.model = model;
     }
 
-    public int getUserId() {
+    public UUID getUserId() {
         return userId;
     }
 
-    public void setUserId(int userId) {
+    public void setUserId(UUID userId) {
         this.userId = userId;
     }
 }

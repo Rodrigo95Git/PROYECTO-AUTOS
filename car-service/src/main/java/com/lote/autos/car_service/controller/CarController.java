@@ -75,21 +75,9 @@ public class CarController {
     }
 
     @GetMapping("/byuser/{userId}")
-    public ResponseEntity<GetAllCarsResponse> getByUserId(@PathVariable("userId") UUID userId) {
+    public ResponseEntity<List<CarEntity>> getByUserId(@PathVariable("userId") UUID userId) {
         List<CarEntity> cars = carService.byUserId(userId);
-        if (cars.isEmpty())
-            return ResponseEntity.noContent().build();
-        return new ResponseEntity<>(
-                GetAllCarsResponse.builder()
-                        .message("Carros encontrados correctamente")
-                        .cars(cars.stream().map(car -> GetCarResponse.builder()
-                                .id(car.getId())
-                                .brand(car.getBrand())
-                                .model(car.getModel())
-                                .build()).toList())
-                        .build()
-                , HttpStatus.OK
-        );
+        return ResponseEntity.ok(cars);
     }
 
     @DeleteMapping("/{id}")
