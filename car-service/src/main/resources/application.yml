@@ -1,5 +1,5 @@
 server:
-  port: ${PORT:${SERVER_PORT:0}}
+  port: 8002
 spring:
   application:
     name: car-service
@@ -16,13 +16,4 @@ spring:
       ddl-auto: update
     show-sql: true
 
-## eureka client configuration
-eureka:
-  client:
-    register-with-eureka: true
-    fetch-registry: true
-    service-url:
-      defaultZone: http://localhost:8761/eureka/
-  instance:
-    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
 
