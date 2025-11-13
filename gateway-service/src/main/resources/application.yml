@@ -12,13 +12,24 @@ spring:
                 uri: http://localhost:8002
                 predicates:
                   - Path=/car/**
+                filters:
+                   - AuthenticationFilter
 
             - id: moto-service
               uri: http://localhost:8003
               predicates:
                 - Path=/motos/**
+              filters:
+                - AuthenticationFilter
 
             - id: user-service
               uri: http://localhost:8001
               predicates:
                 - Path=/user/**
+              filters:
+                - AuthenticationFilter
+
+            - id: auth-service
+              uri: http://localhost:9898
+              predicates:
+                - Path=/auth/**

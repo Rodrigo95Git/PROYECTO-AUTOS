@@ -1,0 +1,17 @@
+server:
+  port: 9898
+spring:
+  application:
+    name: auth-service
+
+  ## database configuration
+  datasource:
+    url: jdbc:mysql://localhost:3307/loteAutos_Db
+    username: root
+    password: admin1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
